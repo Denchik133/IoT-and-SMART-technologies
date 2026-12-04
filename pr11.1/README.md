@@ -116,7 +116,7 @@ docker compose down
 ## Структура проєкту
 
 ```text
-practice-11-iot-transport/
+pr11.1/
 ├── docker-compose.yml             # брокер і два Python-сервіси
 ├── .env.example                   # параметри симуляції
 ├── architecture.mmd               # схема MQTT-архітектури
