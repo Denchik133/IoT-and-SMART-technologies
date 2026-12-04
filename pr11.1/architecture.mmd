@@ -1,0 +1,12 @@
+flowchart LR
+  subgraph Fleet["Симулятор автопарку"]
+    B1["bus-114-01"]
+    B2["bus-114-02"]
+    B3["bus-114-03"]
+  end
+  B1 -->|telemetry, events, status| MQTT["Eclipse Mosquitto"]
+  B2 -->|telemetry, events, status| MQTT
+  B3 -->|telemetry, events, status| MQTT
+  MQTT -->|transport/+/telemetry\ntransport/+/status| ETA["ETA Processor"]
+  ETA -->|retained stops/<stopId>/arrivals| MQTT
+  MQTT --> Boards["Пасажирські табло / MQTT Explorer"]

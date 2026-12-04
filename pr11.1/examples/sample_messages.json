@@ -1,0 +1,51 @@
+{
+  "telemetry": {
+    "vehicle_id": "bus-114-01",
+    "route_id": "114",
+    "timestamp": "2026-12-04T10:30:00Z",
+    "lat": 50.4705,
+    "lon": 30.5165,
+    "speed_mps": 8.42,
+    "speed_unit": "m/s",
+    "heading_deg": 345.8,
+    "progress_m": 4821.7,
+    "direction": 1,
+    "next_stop_id": "poshtova_square",
+    "doors_open": false,
+    "dwell_seconds_remaining": 0
+  },
+  "arrived_event": {
+    "event_id": "bus-114-01-1796380220000-arrived",
+    "vehicle_id": "bus-114-01",
+    "route_id": "114",
+    "event_type": "arrived",
+    "stop_id": "poshtova_square",
+    "stop_name": "Поштова площа",
+    "timestamp": "2026-12-04T10:30:20Z",
+    "lat": 50.45894,
+    "lon": 30.524962,
+    "doors_open": true
+  },
+  "retained_stop_arrivals": {
+    "route_id": "114",
+    "stop_id": "poshtova_square",
+    "stop_name": "Поштова площа",
+    "generated_at": "2026-12-04T10:30:22Z",
+    "arrivals": [
+      {
+        "vehicle_id": "bus-114-01",
+        "eta_seconds": 0,
+        "eta": "2026-12-04T10:30:22Z",
+        "state": "at_stop",
+        "direction": "to_radunska"
+      },
+      {
+        "vehicle_id": "bus-114-02",
+        "eta_seconds": 473,
+        "eta": null,
+        "state": "en_route",
+        "direction": "to_radunska"
+      }
+    ]
+  }
+}
