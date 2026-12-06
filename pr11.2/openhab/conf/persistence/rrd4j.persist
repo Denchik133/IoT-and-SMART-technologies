@@ -1,0 +1,8 @@
+Strategies {
+    everyMinute : "0 * * * * ?"
+}
+
+Items {
+    Route114_MeanSpeedMps : strategy = everyChange, everyMinute
+    Route114_LargestHeadwaySeconds : strategy = everyChange, everyMinute
+}

@@ -1,0 +1,67 @@
+// Semantic model: Kyiv -> Route 114 -> buses and stops -> points.
+Group gKyiv "Kyiv" ["Location"]
+Group gRoute114 "Route 114" (gKyiv) ["Location"]
+Group gBusFleet "Route 114 bus fleet" (gRoute114) ["Equipment"]
+Group gBus114_01 "Bus 114-01" (gBusFleet) ["Equipment"]
+Group gBus114_02 "Bus 114-02" (gBusFleet) ["Equipment"]
+Group gBus114_03 "Bus 114-03" (gBusFleet) ["Equipment"]
+
+// Operational groups used by the rules. Items are direct members of these groups.
+Group gBusProgress "Bus route progress"
+Group gBusSpeed "Bus speeds"
+Group gBusDirection "Bus directions"
+Group gBusStatus "Bus MQTT status"
+Group gBusLastSeen "Bus last telemetry times"
+
+Location Bus114_01_Position "Bus 114-01 position" <location> (gBus114_01) { channel="mqtt:topic:bus11401:position" }
+Number Bus114_01_SpeedMps "Bus 114-01 speed [%.1f m/s]" <speed> (gBus114_01, gBusSpeed) ["Measurement", "Speed"] { channel="mqtt:topic:bus11401:speed" }
+Contact Bus114_01_Doors "Bus 114-01 doors" <door> (gBus114_01) ["Status"] { channel="mqtt:topic:bus11401:doors" }
+Number Bus114_01_ProgressM "Bus 114-01 progress [%.0f m]" <line> (gBus114_01, gBusProgress) { channel="mqtt:topic:bus11401:progress" }
+Number Bus114_01_Direction "Bus 114-01 direction" <line> (gBus114_01, gBusDirection) { channel="mqtt:topic:bus11401:direction" }
+DateTime Bus114_01_LastSeen "Bus 114-01 last telemetry" <time> (gBus114_01, gBusLastSeen) { channel="mqtt:topic:bus11401:lastSeen" }
+String Bus114_01_Status "Bus 114-01 MQTT status [%s]" <network> (gBus114_01, gBusStatus) { channel="mqtt:topic:bus11401:status" }
+String Bus114_01_LastEvent "Bus 114-01 event [%s]" <text> (gBus114_01) { channel="mqtt:topic:bus11401:event" }
+String Bus114_01_Connectivity "Bus 114-01 connection [%s]" <network> (gBus114_01)
+
+Location Bus114_02_Position "Bus 114-02 position" <location> (gBus114_02) { channel="mqtt:topic:bus11402:position" }
+Number Bus114_02_SpeedMps "Bus 114-02 speed [%.1f m/s]" <speed> (gBus114_02, gBusSpeed) ["Measurement", "Speed"] { channel="mqtt:topic:bus11402:speed" }
+Contact Bus114_02_Doors "Bus 114-02 doors" <door> (gBus114_02) ["Status"] { channel="mqtt:topic:bus11402:doors" }
+Number Bus114_02_ProgressM "Bus 114-02 progress [%.0f m]" <line> (gBus114_02, gBusProgress) { channel="mqtt:topic:bus11402:progress" }
+Number Bus114_02_Direction "Bus 114-02 direction" <line> (gBus114_02, gBusDirection) { channel="mqtt:topic:bus11402:direction" }
+DateTime Bus114_02_LastSeen "Bus 114-02 last telemetry" <time> (gBus114_02, gBusLastSeen) { channel="mqtt:topic:bus11402:lastSeen" }
+String Bus114_02_Status "Bus 114-02 MQTT status [%s]" <network> (gBus114_02, gBusStatus) { channel="mqtt:topic:bus11402:status" }
+String Bus114_02_LastEvent "Bus 114-02 event [%s]" <text> (gBus114_02) { channel="mqtt:topic:bus11402:event" }
+String Bus114_02_Connectivity "Bus 114-02 connection [%s]" <network> (gBus114_02)
+
+Location Bus114_03_Position "Bus 114-03 position" <location> (gBus114_03) { channel="mqtt:topic:bus11403:position" }
+Number Bus114_03_SpeedMps "Bus 114-03 speed [%.1f m/s]" <speed> (gBus114_03, gBusSpeed) ["Measurement", "Speed"] { channel="mqtt:topic:bus11403:speed" }
+Contact Bus114_03_Doors "Bus 114-03 doors" <door> (gBus114_03) ["Status"] { channel="mqtt:topic:bus11403:doors" }
+Number Bus114_03_ProgressM "Bus 114-03 progress [%.0f m]" <line> (gBus114_03, gBusProgress) { channel="mqtt:topic:bus11403:progress" }
+Number Bus114_03_Direction "Bus 114-03 direction" <line> (gBus114_03, gBusDirection) { channel="mqtt:topic:bus11403:direction" }
+DateTime Bus114_03_LastSeen "Bus 114-03 last telemetry" <time> (gBus114_03, gBusLastSeen) { channel="mqtt:topic:bus11403:lastSeen" }
+String Bus114_03_Status "Bus 114-03 MQTT status [%s]" <network> (gBus114_03, gBusStatus) { channel="mqtt:topic:bus11403:status" }
+String Bus114_03_LastEvent "Bus 114-03 event [%s]" <text> (gBus114_03) { channel="mqtt:topic:bus11403:event" }
+String Bus114_03_Connectivity "Bus 114-03 connection [%s]" <network> (gBus114_03)
+
+Group gRoute114Stops "Route 114 stops" (gRoute114) ["Equipment"]
+Group gStopRailway "Railway station" (gRoute114Stops) ["Equipment"]
+Group gStopUniversity "University" (gRoute114Stops) ["Equipment"]
+Group gStopPoshtova "Poshtova Square" (gRoute114Stops) ["Equipment"]
+Group gStopRaiduzhnyi "Raiduzhnyi" (gRoute114Stops) ["Equipment"]
+Group gStopLifaria "Serzha Lifaria" (gRoute114Stops) ["Equipment"]
+Group gStopRadunska "Radunska" (gRoute114Stops) ["Equipment"]
+
+String StopRailway_Arrivals "Railway station arrivals [%s]" <bus> (gStopRailway) { channel="mqtt:topic:stopRailway:arrivals" }
+String StopUniversity_Arrivals "University arrivals [%s]" <bus> (gStopUniversity) { channel="mqtt:topic:stopUniversity:arrivals" }
+String StopPoshtova_Arrivals "Poshtova Square arrivals [%s]" <bus> (gStopPoshtova) { channel="mqtt:topic:stopPoshtova:arrivals" }
+String StopRaiduzhnyi_Arrivals "Raiduzhnyi arrivals [%s]" <bus> (gStopRaiduzhnyi) { channel="mqtt:topic:stopRaiduzhnyi:arrivals" }
+String StopLifaria_Arrivals "Serzha Lifaria arrivals [%s]" <bus> (gStopLifaria) { channel="mqtt:topic:stopLifaria:arrivals" }
+String StopRadunska_Arrivals "Radunska arrivals [%s]" <bus> (gStopRadunska) { channel="mqtt:topic:stopRadunska:arrivals" }
+
+Number Route114_HeadwayLimitSeconds "Headway limit [%.0f s]" <time>
+Number Route114_LargestHeadwaySeconds "Largest headway [%.0f s]" <time>
+Number Route114_MeanSpeedMps "Mean fleet speed [%.1f m/s]" <speed> ["Measurement", "Speed"]
+Switch Route114_HeadwayAlert "Headway alert [%s]" <alarm>
+String Route114_HeadwayMessage "Headway status [%s]" <text>
+Switch Route114_ConnectionAlert "Connection alert [%s]" <alarm>
+String Route114_AlertJournal "Recent alerts [%s]" <text>

@@ -1,0 +1,89 @@
+name: practice-11-2-transport-openhab
+
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:2.0
+    ports:
+      - "127.0.0.1:${MQTT_HOST_PORT:-18885}:1883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config:ro
+      - mosquitto-data:/mosquitto/data
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_pub -h 127.0.0.1 -t healthcheck -m ok >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [transport-net]
+
+  eta-processor:
+    build:
+      context: .
+      dockerfile: processor/Dockerfile
+    depends_on:
+      mqtt-broker:
+        condition: service_healthy
+    environment:
+      MQTT_HOST: mqtt-broker
+      MQTT_PORT: "1883"
+      MQTT_ROOT: transport
+      ROUTE_DATA_DIR: /app/data
+      EXPECTED_SPEED_MPS: ${BASE_SPEED_MPS:-8.5}
+      DWELL_ESTIMATE_SECONDS: "20"
+    volumes:
+      - ./common:/app/common:ro
+      - ./data:/app/data:ro
+    networks: [transport-net]
+
+  bus-simulator:
+    build:
+      context: .
+      dockerfile: simulator/Dockerfile
+    depends_on:
+      mqtt-broker:
+        condition: service_healthy
+      eta-processor:
+        condition: service_started
+    environment:
+      MQTT_HOST: mqtt-broker
+      MQTT_PORT: "1883"
+      MQTT_ROOT: transport
+      ROUTE_DATA_DIR: /app/data
+      TICK_SECONDS: ${TICK_SECONDS:-2}
+      BASE_SPEED_MPS: ${BASE_SPEED_MPS:-8.5}
+      DWELL_MIN_SECONDS: ${DWELL_MIN_SECONDS:-10}
+      DWELL_MAX_SECONDS: ${DWELL_MAX_SECONDS:-30}
+    volumes:
+      - ./common:/app/common:ro
+      - ./data:/app/data:ro
+    restart: unless-stopped
+    networks: [transport-net]
+
+  openhab:
+    image: openhab/openhab:4.3.11
+    depends_on:
+      mqtt-broker:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${OPENHAB_HTTP_PORT:-8081}:8080"
+    environment:
+      USER_ID: "1000"
+      GROUP_ID: "1000"
+      CRYPTO_POLICY: unlimited
+      EXTRA_JAVA_OPTS: "-Duser.timezone=Europe/Kyiv"
+      OPENHAB_HTTP_PORT: "8080"
+      OPENHAB_HTTPS_PORT: "8443"
+    volumes:
+      - ./openhab/conf:/openhab/conf
+      - openhab-userdata:/openhab/userdata
+      - openhab-addons:/openhab/addons
+    restart: unless-stopped
+    networks: [transport-net]
+
+volumes:
+  mosquitto-data:
+  openhab-userdata:
+  openhab-addons:
+
+networks:
+  transport-net:
+    driver: bridge

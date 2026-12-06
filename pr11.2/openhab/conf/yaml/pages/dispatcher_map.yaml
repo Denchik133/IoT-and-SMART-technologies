@@ -1,0 +1,68 @@
+version: 1
+
+pages:
+  page_b09b5b3bb6:
+    component: oh-map-page
+    config:
+      label: "Маршрут 114 - Карта"
+      sidebar: true
+      order: 10
+      icon: "f7:map_fill"
+      initialCenter: "50.4820,30.5500"
+      initialZoom: 12
+      tileLayerProvider: OpenStreetMap.Mapnik
+    markers:
+      - component: oh-map-marker
+        config:
+          label: "Автобус 114-01"
+          item: Bus114_01_Position
+        slots:
+          default: []
+      - component: oh-map-marker
+        config:
+          label: "Автобус 114-02"
+          item: Bus114_02_Position
+        slots:
+          default: []
+      - component: oh-map-marker
+        config:
+          label: "Автобус 114-03"
+          item: Bus114_03_Position
+        slots:
+          default: []
+      - component: oh-map-marker
+        config:
+          label: "Залізничний вокзал"
+          location: "50.440123,30.489609"
+        slots:
+          default: []
+      - component: oh-map-marker
+        config:
+          label: "ст.м. Університет"
+          location: "50.444412,30.506665"
+        slots:
+          default: []
+      - component: oh-map-marker
+        config:
+          label: "Поштова площа"
+          location: "50.458940,30.524962"
+        slots:
+          default: []
+      - component: oh-map-marker
+        config:
+          label: "Масив Райдужний"
+          location: "50.495621,30.577747"
+        slots:
+          default: []
+      - component: oh-map-marker
+        config:
+          label: "Вул. Сержа Лифаря"
+          location: "50.510817,30.611729"
+        slots:
+          default: []
+      - component: oh-map-marker
+        config:
+          label: "Вул. Радунська"
+          location: "50.532970,30.599820"
+        slots:
+          default: []

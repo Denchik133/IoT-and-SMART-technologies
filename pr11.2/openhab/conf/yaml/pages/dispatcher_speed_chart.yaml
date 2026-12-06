@@ -1,0 +1,30 @@
+version: 1
+
+pages:
+  page_de058f6eb1:
+    component: oh-chart-page
+    config:
+      label: "Маршрут 114 - Історія швидкості"
+      sidebar: true
+      order: 30
+      icon: "f7:chart_line"
+      period: h
+    slots:
+      grid:
+        - component: oh-chart-grid
+          config: {}
+      xAxis:
+        - component: oh-time-axis
+          config: {}
+      yAxis:
+        - component: oh-value-axis
+          config:
+            name: "Швидкість, м/с"
+            scale: true
+      series:
+        - component: oh-time-series
+          config:
+            item: Route114_MeanSpeedMps
+            name: "Середня швидкість трьох автобусів"
+            service: rrd4j
+            type: line

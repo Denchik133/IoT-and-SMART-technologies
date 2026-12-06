@@ -1,0 +1,165 @@
+version: 1
+
+pages:
+  page_d7ed0bad6e:
+    component: oh-layout-page
+    config:
+      label: "Маршрут 114 - Диспетчерська"
+      sidebar: true
+      order: 20
+      icon: "f7:bus"
+      layoutType: responsive
+    blocks:
+      - component: oh-block
+        config: { title: "Швидкість автобусів, м/с" }
+        slots:
+          default:
+            - component: oh-grid-row
+              slots:
+                default:
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Автобус 114-01", item: Bus114_01_SpeedMps, icon: "oh:bus" }
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Автобус 114-02", item: Bus114_02_SpeedMps, icon: "oh:bus" }
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Автобус 114-03", item: Bus114_03_SpeedMps, icon: "oh:bus" }
+      - component: oh-block
+        config: { title: "Стан дверей" }
+        slots:
+          default:
+            - component: oh-grid-row
+              slots:
+                default:
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Двері автобуса 114-01", item: Bus114_01_Doors, icon: "oh:door" }
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Двері автобуса 114-02", item: Bus114_02_Doors, icon: "oh:door" }
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Двері автобуса 114-03", item: Bus114_03_Doors, icon: "oh:door" }
+      - component: oh-block
+        config: { title: "Зв’язок із автобусами" }
+        slots:
+          default:
+            - component: oh-grid-row
+              slots:
+                default:
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Зв’язок 114-01", item: Bus114_01_Connectivity, icon: "oh:network" }
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Зв’язок 114-02", item: Bus114_02_Connectivity, icon: "oh:network" }
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Зв’язок 114-03", item: Bus114_03_Connectivity, icon: "oh:network" }
+      - component: oh-block
+        config: { title: "Табло прибуття" }
+        slots:
+          default:
+            - component: oh-grid-row
+              slots:
+                default:
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Залізничний вокзал", item: StopRailway_Arrivals, icon: "oh:bus" }
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Поштова площа", item: StopPoshtova_Arrivals, icon: "oh:bus" }
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Вул. Радунська", item: StopRadunska_Arrivals, icon: "oh:bus" }
+      - component: oh-block
+        config: { title: "Інтервал і середня швидкість" }
+        slots:
+          default:
+            - component: oh-grid-row
+              slots:
+                default:
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Найбільший інтервал, с", item: Route114_LargestHeadwaySeconds, icon: "oh:time" }
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Середня швидкість, м/с", item: Route114_MeanSpeedMps, icon: "oh:speed" }
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Стан інтервалу", item: Route114_HeadwayMessage, icon: "oh:alarm" }
+      - component: oh-block
+        config: { title: "Поріг та журнал алертів" }
+        slots:
+          default:
+            - component: oh-grid-row
+              slots:
+                default:
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-input-card
+                          config: { title: "Межа інтервалу, с", item: Route114_HeadwayLimitSeconds, type: number, sendButton: true, min: 1, max: 3600, step: 1 }
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Алерт втрати зв’язку", item: Route114_ConnectionAlert, icon: "oh:network" }
+                  - component: oh-grid-col
+                    config: { width: "100", medium: "33" }
+                    slots:
+                      default:
+                        - component: oh-label-card
+                          config: { title: "Журнал останніх алертів", item: Route114_AlertJournal, icon: "oh:notification" }
+    masonry: []
+    grid: []
+    canvas: []

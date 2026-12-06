@@ -1,0 +1,68 @@
+Bridge mqtt:broker:transport "Route 114 MQTT broker" [ host="mqtt-broker", secure=false, port=1883, clientID="openhab-pr112" ] {
+}
+
+Thing mqtt:topic:bus11401 "Bus 114-01" (mqtt:broker:transport) [ availabilityTopic="transport/bus-114-01/status", payloadAvailable="online", payloadNotAvailable="offline", transformationPattern="JSONPATH($.status)" ] {
+    Channels:
+        Type location : position "Position" [ stateTopic="transport/bus-114-01/telemetry", transformationPattern="JS(toLocation.js)" ]
+        Type number : speed "Speed m/s" [ stateTopic="transport/bus-114-01/telemetry", transformationPattern="JSONPATH($.speed_mps)" ]
+        Type contact : doors "Doors" [ stateTopic="transport/bus-114-01/telemetry", transformationPattern="JS(doorsToContact.js)" ]
+        Type number : progress "Progress m" [ stateTopic="transport/bus-114-01/telemetry", transformationPattern="JSONPATH($.progress_m)" ]
+        Type number : direction "Direction" [ stateTopic="transport/bus-114-01/telemetry", transformationPattern="JSONPATH($.direction)" ]
+        Type datetime : lastSeen "Last telemetry" [ stateTopic="transport/bus-114-01/telemetry", transformationPattern="JSONPATH($.timestamp)" ]
+        Type string : status "MQTT status" [ stateTopic="transport/bus-114-01/status", transformationPattern="JSONPATH($.status)" ]
+        Type string : event "Last event" [ stateTopic="transport/bus-114-01/events", transformationPattern="JS(formatEvent.js)" ]
+}
+
+Thing mqtt:topic:bus11402 "Bus 114-02" (mqtt:broker:transport) [ availabilityTopic="transport/bus-114-02/status", payloadAvailable="online", payloadNotAvailable="offline", transformationPattern="JSONPATH($.status)" ] {
+    Channels:
+        Type location : position "Position" [ stateTopic="transport/bus-114-02/telemetry", transformationPattern="JS(toLocation.js)" ]
+        Type number : speed "Speed m/s" [ stateTopic="transport/bus-114-02/telemetry", transformationPattern="JSONPATH($.speed_mps)" ]
+        Type contact : doors "Doors" [ stateTopic="transport/bus-114-02/telemetry", transformationPattern="JS(doorsToContact.js)" ]
+        Type number : progress "Progress m" [ stateTopic="transport/bus-114-02/telemetry", transformationPattern="JSONPATH($.progress_m)" ]
+        Type number : direction "Direction" [ stateTopic="transport/bus-114-02/telemetry", transformationPattern="JSONPATH($.direction)" ]
+        Type datetime : lastSeen "Last telemetry" [ stateTopic="transport/bus-114-02/telemetry", transformationPattern="JSONPATH($.timestamp)" ]
+        Type string : status "MQTT status" [ stateTopic="transport/bus-114-02/status", transformationPattern="JSONPATH($.status)" ]
+        Type string : event "Last event" [ stateTopic="transport/bus-114-02/events", transformationPattern="JS(formatEvent.js)" ]
+}
+
+Thing mqtt:topic:bus11403 "Bus 114-03" (mqtt:broker:transport) [ availabilityTopic="transport/bus-114-03/status", payloadAvailable="online", payloadNotAvailable="offline", transformationPattern="JSONPATH($.status)" ] {
+    Channels:
+        Type location : position "Position" [ stateTopic="transport/bus-114-03/telemetry", transformationPattern="JS(toLocation.js)" ]
+        Type number : speed "Speed m/s" [ stateTopic="transport/bus-114-03/telemetry", transformationPattern="JSONPATH($.speed_mps)" ]
+        Type contact : doors "Doors" [ stateTopic="transport/bus-114-03/telemetry", transformationPattern="JS(doorsToContact.js)" ]
+        Type number : progress "Progress m" [ stateTopic="transport/bus-114-03/telemetry", transformationPattern="JSONPATH($.progress_m)" ]
+        Type number : direction "Direction" [ stateTopic="transport/bus-114-03/telemetry", transformationPattern="JSONPATH($.direction)" ]
+        Type datetime : lastSeen "Last telemetry" [ stateTopic="transport/bus-114-03/telemetry", transformationPattern="JSONPATH($.timestamp)" ]
+        Type string : status "MQTT status" [ stateTopic="transport/bus-114-03/status", transformationPattern="JSONPATH($.status)" ]
+        Type string : event "Last event" [ stateTopic="transport/bus-114-03/events", transformationPattern="JS(formatEvent.js)" ]
+}
+
+Thing mqtt:topic:stopRailway "Railway station arrivals" (mqtt:broker:transport) {
+    Channels:
+        Type string : arrivals "Arrivals" [ stateTopic="transport/stops/railway_station/arrivals", transformationPattern="JS(formatArrivals.js)" ]
+}
+
+Thing mqtt:topic:stopUniversity "University arrivals" (mqtt:broker:transport) {
+    Channels:
+        Type string : arrivals "Arrivals" [ stateTopic="transport/stops/university/arrivals", transformationPattern="JS(formatArrivals.js)" ]
+}
+
+Thing mqtt:topic:stopPoshtova "Poshtova Square arrivals" (mqtt:broker:transport) {
+    Channels:
+        Type string : arrivals "Arrivals" [ stateTopic="transport/stops/poshtova_square/arrivals", transformationPattern="JS(formatArrivals.js)" ]
+}
+
+Thing mqtt:topic:stopRaiduzhnyi "Raiduzhnyi arrivals" (mqtt:broker:transport) {
+    Channels:
+        Type string : arrivals "Arrivals" [ stateTopic="transport/stops/raiduzhnyi/arrivals", transformationPattern="JS(formatArrivals.js)" ]
+}
+
+Thing mqtt:topic:stopLifaria "Serzha Lifaria arrivals" (mqtt:broker:transport) {
+    Channels:
+        Type string : arrivals "Arrivals" [ stateTopic="transport/stops/serzha_lifaria/arrivals", transformationPattern="JS(formatArrivals.js)" ]
+}
+
+Thing mqtt:topic:stopRadunska "Radunska arrivals" (mqtt:broker:transport) {
+    Channels:
+        Type string : arrivals "Arrivals" [ stateTopic="transport/stops/radunska/arrivals", transformationPattern="JS(formatArrivals.js)" ]
+}

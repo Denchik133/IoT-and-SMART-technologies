@@ -1,0 +1,9 @@
+flowchart LR
+  BUS["3 bus emulators"] -->|"telemetry, events, status"| MQTT["Mosquitto MQTT broker"]
+  MQTT -->|"telemetry and retained status"| ETA["ETA Processor"]
+  ETA -->|"retained arrival boards"| MQTT
+  MQTT -->|"Generic MQTT Things"| OH["openHAB 4.3.11"]
+  OH -->|"JSONPath + JavaScript transforms"| ITEMS["Items and semantic model"]
+  ITEMS --> RULES["Headway and connection rules"]
+  ITEMS --> RRD["rrd4j persistence"]
+  OH --> UI["MainUI map, dispatcher, speed chart"]

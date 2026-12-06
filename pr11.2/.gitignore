@@ -1,0 +1,6 @@
+.env
+openhab/userdata/
+openhab/addons/
+mosquitto/data/
+__pycache__/
+*.pyc
