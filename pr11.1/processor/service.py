@@ -114,6 +114,7 @@ def on_message(client, userdata, message) -> None:
         state["status"] = data.get("status", "unknown")
         state["status_seen_at"] = utc_now()
         print(f"[STATUS] {vehicle_id}: {state['status']}", flush=True)
+        publish_arrivals(client)
     elif parts[2] == "telemetry":
         if not all(key in data for key in ("vehicle_id", "timestamp", "lat", "lon", "speed_mps", "progress_m")):
             print(f"[ETA] ignored incomplete telemetry from {vehicle_id}", flush=True)
