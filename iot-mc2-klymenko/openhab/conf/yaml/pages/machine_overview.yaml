@@ -9,221 +9,222 @@ pages:
       order: 10
       icon: "f7:gear_alt"
       layoutType: responsive
-    blocks:
-      - component: oh-block
-        config:
-          title: "Поточні показники обладнання"
-        slots:
-          default:
-            - component: oh-grid-row
-              slots:
-                default:
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "33" }
-                    slots:
-                      default:
-                        - component: oh-label-card
-                          config: { title: "Вібрація", item: Machine_Vibration, icon: "oh:vibration" }
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "33" }
-                    slots:
-                      default:
-                        - component: oh-label-card
-                          config: { title: "Температура підшипника", item: Machine_BearingTemperature, icon: "oh:temperature" }
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "33" }
-                    slots:
-                      default:
-                        - component: oh-label-card
-                          config: { title: "Струм двигуна", item: Machine_MotorCurrent, icon: "oh:energy" }
-      - component: oh-block
-        config:
-          title: "Агрегати за останню годину"
-        slots:
-          default:
-            - component: oh-grid-row
-              slots:
-                default:
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "33" }
-                    slots:
-                      default:
-                        - component: oh-label-card
-                          config: { title: "Вібрація: мінімум", item: Machine_Vibration_Min1h }
-                        - component: oh-label-card
-                          config: { title: "Вібрація: середнє", item: Machine_Vibration_Avg1h }
-                        - component: oh-label-card
-                          config: { title: "Вібрація: максимум", item: Machine_Vibration_Max1h }
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "33" }
-                    slots:
-                      default:
-                        - component: oh-label-card
-                          config: { title: "Температура: мінімум", item: Machine_Temperature_Min1h }
-                        - component: oh-label-card
-                          config: { title: "Температура: середнє", item: Machine_Temperature_Avg1h }
-                        - component: oh-label-card
-                          config: { title: "Температура: максимум", item: Machine_Temperature_Max1h }
-      - component: oh-block
-        config:
-          title: "Тренд та контроль аномалій"
-        slots:
-          default:
-            - component: oh-grid-row
-              slots:
-                default:
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "50" }
-                    slots:
-                      default:
-                        - component: oh-label-card
-                          config: { title: "Стан тренду", item: Machine_Vibration_TrendStatus }
-                        - component: oh-label-card
-                          config: { title: "Z-score", item: Machine_Vibration_ZScore }
-                        - component: oh-label-card
-                          config: { title: "Оцінка часу до 7.1 мм/с, хв", item: Machine_TimeToThreshold_Min }
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "50" }
-                    slots:
-                      default:
-                        - component: oh-label-card
-                          config: { title: "Статистична аномалія", item: Machine_AnomalyAlert, icon: "oh:alarm" }
-                        - component: oh-label-card
-                          config: { title: "Повідомлення", item: Machine_AnomalyMessage }
-                        - component: oh-label-card
-                          config: { title: "Відхилені вибірки", item: Machine_InvalidSamples }
-                        - component: oh-label-card
-                          config: { title: "Причина відхилення", item: Machine_LastRejectedSample }
-      - component: oh-block
-        config:
-          title: "Мобільний об'єкт та геозона"
-        slots:
-          default:
-            - component: oh-grid-row
-              slots:
-                default:
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "50" }
-                    slots:
-                      default:
-                        - component: oh-label-card
-                          config: { title: "Навантажувач", item: Forklift_Status }
-                        - component: oh-label-card
-                          config: { title: "У зоні дільниці", item: Geofence_InZone }
-                        - component: oh-label-card
-                          config: { title: "Остання подія", item: Geofence_LastEvent }
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "50" }
-                    slots:
-                      default:
-                        - component: oh-label-card
-                          config: { title: "Готовність верстата", item: Machine_Ready }
-                        - component: oh-label-card
-                          config: { title: "Причина готовності", item: Machine_ReadyReason }
-                        - component: oh-label-card
-                          config: { title: "Статус актуатора", item: Machine_ActuatorStatus }
-            - component: oh-grid-row
-              slots:
-                default:
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "50" }
-                    slots:
-                      default:
-                        - component: oh-button
-                          config:
-                            text: "Симулювати прибуття навантажувача"
-                            iconF7: "arrow_down_circle"
-                            action: command
-                            actionItem: Forklift_DemoCommand
-                            actionCommand: ARRIVE
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "50" }
-                    slots:
-                      default:
-                        - component: oh-button
-                          config:
-                            text: "Симулювати виїзд навантажувача"
-                            iconF7: "arrow_up_circle"
-                            action: command
-                            actionItem: Forklift_DemoCommand
-                            actionCommand: DEPART
-      - component: oh-block
-        config:
-          title: "Демонстраційні сценарії"
-        slots:
-          default:
-            - component: oh-grid-row
-              slots:
-                default:
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "50" }
-                    slots:
-                      default:
-                        - component: oh-button
-                          config:
-                            text: "Ввести статистичну аномалію"
-                            iconF7: "waveform_path"
-                            action: command
-                            actionItem: Machine_SimulatorCommand
-                            actionCommand: INJECT_ANOMALY
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "50" }
-                    slots:
-                      default:
-                        - component: oh-button
-                          config:
-                            text: "Змоделювати зростання зносу"
-                            iconF7: "chart_line_uptrend_xyaxis"
-                            action: command
-                            actionItem: Machine_SimulatorCommand
-                            actionCommand: START_WEAR
-            - component: oh-grid-row
-              slots:
-                default:
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "50" }
-                    slots:
-                      default:
-                        - component: oh-button
-                          config:
-                            text: "Відправити некоректне значення"
-                            iconF7: "exclamationmark_triangle"
-                            action: command
-                            actionItem: Machine_SimulatorCommand
-                            actionCommand: INJECT_INVALID
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "50" }
-                    slots:
-                      default:
-                        - component: oh-button
-                          config:
-                            text: "Повернути нормальний режим"
-                            iconF7: "arrow_counterclockwise"
-                            action: command
-                            actionItem: Machine_SimulatorCommand
-                            actionCommand: NORMAL
-            - component: oh-grid-row
-              slots:
-                default:
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "50" }
-                    slots:
-                      default:
-                        - component: oh-button
-                          config:
-                            text: "Перевірити відсутнє поле"
-                            iconF7: "questionmark_circle"
-                            action: command
-                            actionItem: Machine_SimulatorCommand
-                            actionCommand: TEST_MISSING
-                  - component: oh-grid-col
-                    config: { width: "100", medium: "50" }
-                    slots:
-                      default:
-                        - component: oh-button
-                          config:
-                            text: "Підтвердити аномалію"
-                            iconF7: "checkmark_circle"
-                            action: command
-                            actionItem: Machine_AcknowledgeCommand
-                            actionCommand: ACKNOWLEDGE
+    slots:
+      default:
+        - component: oh-block
+          config:
+            title: "Поточні показники обладнання"
+          slots:
+            default:
+              - component: oh-grid-row
+                slots:
+                  default:
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "33" }
+                      slots:
+                        default:
+                          - component: oh-label-card
+                            config: { title: "Вібрація", item: Machine_Vibration, icon: "oh:vibration" }
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "33" }
+                      slots:
+                        default:
+                          - component: oh-label-card
+                            config: { title: "Температура підшипника", item: Machine_BearingTemperature, icon: "oh:temperature" }
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "33" }
+                      slots:
+                        default:
+                          - component: oh-label-card
+                            config: { title: "Струм двигуна", item: Machine_MotorCurrent, icon: "oh:energy" }
+        - component: oh-block
+          config:
+            title: "Агрегати за останню годину"
+          slots:
+            default:
+              - component: oh-grid-row
+                slots:
+                  default:
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "33" }
+                      slots:
+                        default:
+                          - component: oh-label-card
+                            config: { title: "Вібрація: мінімум", item: Machine_Vibration_Min1h }
+                          - component: oh-label-card
+                            config: { title: "Вібрація: середнє", item: Machine_Vibration_Avg1h }
+                          - component: oh-label-card
+                            config: { title: "Вібрація: максимум", item: Machine_Vibration_Max1h }
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "33" }
+                      slots:
+                        default:
+                          - component: oh-label-card
+                            config: { title: "Температура: мінімум", item: Machine_Temperature_Min1h }
+                          - component: oh-label-card
+                            config: { title: "Температура: середнє", item: Machine_Temperature_Avg1h }
+                          - component: oh-label-card
+                            config: { title: "Температура: максимум", item: Machine_Temperature_Max1h }
+        - component: oh-block
+          config:
+            title: "Тренд та контроль аномалій"
+          slots:
+            default:
+              - component: oh-grid-row
+                slots:
+                  default:
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "50" }
+                      slots:
+                        default:
+                          - component: oh-label-card
+                            config: { title: "Стан тренду", item: Machine_Vibration_TrendStatus }
+                          - component: oh-label-card
+                            config: { title: "Z-score", item: Machine_Vibration_ZScore }
+                          - component: oh-label-card
+                            config: { title: "Оцінка часу до 7.1 мм/с, хв", item: Machine_TimeToThreshold_Min }
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "50" }
+                      slots:
+                        default:
+                          - component: oh-label-card
+                            config: { title: "Статистична аномалія", item: Machine_AnomalyAlert, icon: "oh:alarm" }
+                          - component: oh-label-card
+                            config: { title: "Повідомлення", item: Machine_AnomalyMessage }
+                          - component: oh-label-card
+                            config: { title: "Відхилені вибірки", item: Machine_InvalidSamples }
+                          - component: oh-label-card
+                            config: { title: "Причина відхилення", item: Machine_LastRejectedSample }
+        - component: oh-block
+          config:
+            title: "Мобільний об'єкт та геозона"
+          slots:
+            default:
+              - component: oh-grid-row
+                slots:
+                  default:
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "50" }
+                      slots:
+                        default:
+                          - component: oh-label-card
+                            config: { title: "Навантажувач", item: Forklift_Status }
+                          - component: oh-label-card
+                            config: { title: "У зоні дільниці", item: Geofence_InZone }
+                          - component: oh-label-card
+                            config: { title: "Остання подія", item: Geofence_LastEvent }
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "50" }
+                      slots:
+                        default:
+                          - component: oh-label-card
+                            config: { title: "Готовність верстата", item: Machine_Ready }
+                          - component: oh-label-card
+                            config: { title: "Причина готовності", item: Machine_ReadyReason }
+                          - component: oh-label-card
+                            config: { title: "Статус актуатора", item: Machine_ActuatorStatus }
+              - component: oh-grid-row
+                slots:
+                  default:
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "50" }
+                      slots:
+                        default:
+                          - component: oh-button
+                            config:
+                              text: "Симулювати прибуття навантажувача"
+                              iconF7: "arrow_down_circle"
+                              action: command
+                              actionItem: Forklift_DemoCommand
+                              actionCommand: ARRIVE
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "50" }
+                      slots:
+                        default:
+                          - component: oh-button
+                            config:
+                              text: "Симулювати виїзд навантажувача"
+                              iconF7: "arrow_up_circle"
+                              action: command
+                              actionItem: Forklift_DemoCommand
+                              actionCommand: DEPART
+        - component: oh-block
+          config:
+            title: "Демонстраційні сценарії"
+          slots:
+            default:
+              - component: oh-grid-row
+                slots:
+                  default:
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "50" }
+                      slots:
+                        default:
+                          - component: oh-button
+                            config:
+                              text: "Ввести статистичну аномалію"
+                              iconF7: "waveform_path"
+                              action: command
+                              actionItem: Machine_SimulatorCommand
+                              actionCommand: INJECT_ANOMALY
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "50" }
+                      slots:
+                        default:
+                          - component: oh-button
+                            config:
+                              text: "Змоделювати зростання зносу"
+                              iconF7: "chart_line_uptrend_xyaxis"
+                              action: command
+                              actionItem: Machine_SimulatorCommand
+                              actionCommand: START_WEAR
+              - component: oh-grid-row
+                slots:
+                  default:
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "50" }
+                      slots:
+                        default:
+                          - component: oh-button
+                            config:
+                              text: "Відправити некоректне значення"
+                              iconF7: "exclamationmark_triangle"
+                              action: command
+                              actionItem: Machine_SimulatorCommand
+                              actionCommand: INJECT_INVALID
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "50" }
+                      slots:
+                        default:
+                          - component: oh-button
+                            config:
+                              text: "Повернути нормальний режим"
+                              iconF7: "arrow_counterclockwise"
+                              action: command
+                              actionItem: Machine_SimulatorCommand
+                              actionCommand: NORMAL
+              - component: oh-grid-row
+                slots:
+                  default:
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "50" }
+                      slots:
+                        default:
+                          - component: oh-button
+                            config:
+                              text: "Перевірити відсутнє поле"
+                              iconF7: "questionmark_circle"
+                              action: command
+                              actionItem: Machine_SimulatorCommand
+                              actionCommand: TEST_MISSING
+                    - component: oh-grid-col
+                      config: { width: "100", medium: "50" }
+                      slots:
+                        default:
+                          - component: oh-button
+                            config:
+                              text: "Підтвердити аномалію"
+                              iconF7: "checkmark_circle"
+                              action: command
+                              actionItem: Machine_AcknowledgeCommand
+                              actionCommand: ACKNOWLEDGE
