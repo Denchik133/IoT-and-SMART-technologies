@@ -1,0 +1,132 @@
+Bridge mqtt:broker:iiot "IIoT MQTT broker" [
+    host="mqtt-broker",
+    port=1883,
+    secure=false,
+    username="${ENV:MQTT_USERNAME}",
+    password="${ENV:MQTT_PASSWORD}",
+    clientID="iot-mc2-openhab"
+] {
+}
+
+Thing mqtt:topic:machine01 "Industrial machine 01" (mqtt:broker:iiot) {
+    Channels:
+        Type number : vibrationRaw "Raw vibration input" [
+            stateTopic="iiot/workshop/machine01/raw/vibration/telemetry",
+            transformationPattern="JSONPATH:$.value"
+        ]
+        Type number : bearingTemperatureRaw "Raw bearing temperature input" [
+            stateTopic="iiot/workshop/machine01/raw/bearing_temperature/telemetry",
+            transformationPattern="JSONPATH:$.value"
+        ]
+        Type number : vibration "Validated vibration" [
+            stateTopic="iiot/workshop/machine01/accepted/vibration/telemetry",
+            transformationPattern="JSONPATH:$.value"
+        ]
+        Type number : bearingTemperature "Validated bearing temperature" [
+            stateTopic="iiot/workshop/machine01/accepted/bearing_temperature/telemetry",
+            transformationPattern="JSONPATH:$.value"
+        ]
+        Type number : motorCurrent "Motor current" [
+            stateTopic="iiot/workshop/machine01/accepted/motor_current/telemetry",
+            transformationPattern="JSONPATH:$.value"
+        ]
+        Type number : partsCount "Parts count" [
+            stateTopic="iiot/workshop/machine01/accepted/parts_count/telemetry",
+            transformationPattern="JSONPATH:$.value"
+        ]
+        Type string : machineState "Machine state" [
+            stateTopic="iiot/workshop/machine01/accepted/machine_state/telemetry",
+            transformationPattern="JSONPATH:$.value"
+        ]
+        Type string : signalTower "Signal tower" [
+            stateTopic="iiot/workshop/machine01/accepted/signal_tower/telemetry",
+            transformationPattern="JSONPATH:$.value"
+        ]
+        Type switch : emergencyStop "Emergency stop" [
+            stateTopic="iiot/workshop/machine01/accepted/emergency_stop/telemetry",
+            transformationPattern="JSONPATH:$.value",
+            on="true",
+            off="false"
+        ]
+        Type number : rollingMean "Rolling vibration mean" [
+            stateTopic="iiot/workshop/machine01/analytics/trend",
+            transformationPattern="JSONPATH:$.rolling_mean"
+        ]
+        Type number : rollingStddev "Rolling vibration standard deviation" [
+            stateTopic="iiot/workshop/machine01/analytics/trend",
+            transformationPattern="JSONPATH:$.rolling_stddev"
+        ]
+        Type number : zScore "Vibration z-score" [
+            stateTopic="iiot/workshop/machine01/analytics/trend",
+            transformationPattern="JSONPATH:$.z_score"
+        ]
+        Type number : trendSlope "Vibration trend slope" [
+            stateTopic="iiot/workshop/machine01/analytics/trend",
+            transformationPattern="JSONPATH:$.slope_mm_s_per_min"
+        ]
+        Type number : timeToThreshold "Estimated minutes to vibration threshold" [
+            stateTopic="iiot/workshop/machine01/analytics/trend",
+            transformationPattern="JSONPATH:$.time_to_threshold_min"
+        ]
+        Type string : trendStatus "Vibration trend status" [
+            stateTopic="iiot/workshop/machine01/analytics/trend",
+            transformationPattern="JSONPATH:$.trend_status"
+        ]
+        Type switch : anomalyActive "Statistical anomaly" [
+            stateTopic="iiot/workshop/machine01/analytics/anomaly/active",
+            on="ON",
+            off="OFF"
+        ]
+        Type string : anomalyMessage "Anomaly message" [
+            stateTopic="iiot/workshop/machine01/analytics/anomaly/message"
+        ]
+        Type number : invalidSamples "Rejected sample count" [
+            stateTopic="iiot/workshop/machine01/diagnostics/invalid_samples"
+        ]
+        Type string : lastReject "Last rejected sample" [
+            stateTopic="iiot/workshop/machine01/diagnostics/last_reject"
+        ]
+        Type string : gatewayStatus "MQTT gateway status" [
+            stateTopic="iiot/workshop/machine01/gateway/status"
+        ]
+        Type string : simulatorStatus "Machine simulator status" [
+            stateTopic="iiot/workshop/machine01/simulator/status"
+        ]
+        Type string : analyticsStatus "Analytics processor status" [
+            stateTopic="iiot/workshop/machine01/analytics/status"
+        ]
+        Type string : simulatorCommand "Machine simulator demo command" [
+            commandTopic="iiot/workshop/machine01/simulator/command"
+        ]
+        Type string : acknowledgeCommand "Analytics acknowledge command" [
+            commandTopic="iiot/workshop/machine01/simulator/command"
+        ]
+        Type switch : machineReady "Machine readiness actuator" [
+            stateTopic="iiot/workshop/machine01/machine_ready/state",
+            commandTopic="iiot/workshop/machine01/machine_ready/set",
+            on="ON",
+            off="OFF",
+            retained=true
+        ]
+        Type string : actuatorStatus "Machine actuator status" [
+            stateTopic="iiot/workshop/machine01/machine_ready/status"
+        ]
+}
+
+Thing mqtt:topic:forklift "Forklift GPS tracker" (mqtt:broker:iiot) [
+    availabilityTopic="iiot/workshop/machine01/forklift/status",
+    payloadAvailable="online",
+    payloadNotAvailable="offline"
+] {
+    Channels:
+        Type location : position "Forklift position" [
+            stateTopic="iiot/workshop/machine01/forklift/telemetry",
+            transformationPattern="JS(gpsToLocation.js)"
+        ]
+        Type string : status "Forklift tracker status" [
+            stateTopic="iiot/workshop/machine01/forklift/status"
+        ]
+        Type string : demoCommand "Forklift demo command" [
+            commandTopic="iiot/workshop/machine01/forklift/command"
+        ]
+}

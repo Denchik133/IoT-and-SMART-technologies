@@ -1,0 +1,30 @@
+version: 1
+
+pages:
+  page_mc2_raw_chart:
+    component: oh-chart-page
+    config:
+      label: "МК2 - Сирі вимірювання"
+      sidebar: true
+      order: 20
+      icon: "f7:waveform_path"
+      period: h
+    slots:
+      grid:
+        - component: oh-chart-grid
+          config: {}
+      xAxis:
+        - component: oh-time-axis
+          config: {}
+      yAxis:
+        - component: oh-value-axis
+          config:
+            name: "Вібрація, мм/с"
+            scale: true
+      series:
+        - component: oh-time-series
+          config:
+            item: Machine_Vibration
+            name: "Сирі вибірки вібрації після фільтрації"
+            service: rrd4j
+            type: line

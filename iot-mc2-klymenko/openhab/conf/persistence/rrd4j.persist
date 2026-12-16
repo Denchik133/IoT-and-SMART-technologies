@@ -1,0 +1,16 @@
+Strategies {
+    everyMinute : "0 * * * * ?"
+}
+
+Items {
+    Machine_Vibration,
+    Machine_BearingTemperature,
+    Machine_MotorCurrent,
+    Machine_Vibration_Min1h,
+    Machine_Vibration_Avg1h,
+    Machine_Vibration_Max1h,
+    Machine_Temperature_Min1h,
+    Machine_Temperature_Avg1h,
+    Machine_Temperature_Max1h
+    : strategy = everyChange, everyMinute, restoreOnStartup
+}

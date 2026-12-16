@@ -1,0 +1,132 @@
+name: iot-mc2-klymenko
+
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:2.0
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        mosquitto_passwd -b -c /mosquitto/data/passwordfile "$$MQTT_USERNAME" "$$MQTT_PASSWORD"
+        && chown mosquitto:mosquitto /mosquitto/data/passwordfile
+        && exec mosquitto -c /mosquitto/config/mosquitto.conf
+    environment:
+      MQTT_USERNAME: ${MQTT_USERNAME}
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
+    ports:
+      - "127.0.0.1:18887:1883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config:ro
+      - mosquitto-data:/mosquitto/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mosquitto_pub -h 127.0.0.1 -p 1883 -u "$$MQTT_USERNAME" -P "$$MQTT_PASSWORD" -t iiot/workshop/machine01/healthcheck -m ok >/dev/null 2>&1
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+    networks: [iiot-net]
+
+  machine-simulator:
+    build:
+      context: .
+      dockerfile: simulator/Dockerfile
+    command: ["python", "-m", "simulator.machine_simulator"]
+    environment: &mqtt-environment
+      MQTT_HOST: mqtt-broker
+      MQTT_PORT: "1883"
+      MQTT_USERNAME: ${MQTT_USERNAME}
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
+    depends_on:
+      mqtt-broker:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [iiot-net]
+
+  mqtt-gateway:
+    build:
+      context: .
+      dockerfile: simulator/Dockerfile
+    command: ["python", "-m", "simulator.mqtt_gateway"]
+    environment:
+      <<: *mqtt-environment
+      MODBUS_HOST: machine-simulator
+      MODBUS_PORT: "5020"
+      PUBLISH_INTERVAL: "2"
+    depends_on:
+      mqtt-broker:
+        condition: service_healthy
+      machine-simulator:
+        condition: service_started
+    restart: unless-stopped
+    networks: [iiot-net]
+
+  analytics-processor:
+    build:
+      context: .
+      dockerfile: simulator/Dockerfile
+    command: ["python", "-m", "simulator.analytics_processor"]
+    environment: *mqtt-environment
+    depends_on:
+      mqtt-broker:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [iiot-net]
+
+  gps-tracker:
+    build:
+      context: .
+      dockerfile: simulator/Dockerfile
+    command: ["python", "-m", "simulator.gps_tracker"]
+    environment:
+      <<: *mqtt-environment
+      GPS_INTERVAL_SECONDS: "3"
+    depends_on:
+      mqtt-broker:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [iiot-net]
+
+  machine-actuator:
+    build:
+      context: .
+      dockerfile: simulator/Dockerfile
+    command: ["python", "-m", "simulator.machine_actuator"]
+    environment: *mqtt-environment
+    depends_on:
+      mqtt-broker:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [iiot-net]
+
+  openhab:
+    image: openhab/openhab:5.2.5
+    ports:
+      - "127.0.0.1:18082:8080"
+    environment:
+      USER_ID: "1000"
+      GROUP_ID: "1000"
+      CRYPTO_POLICY: unlimited
+      EXTRA_JAVA_OPTS: "-Duser.timezone=Europe/Kyiv"
+      OPENHAB_HTTP_PORT: "8080"
+      OPENHAB_HTTPS_PORT: "8443"
+      MQTT_USERNAME: ${MQTT_USERNAME}
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
+    volumes:
+      - ./openhab/conf:/openhab/conf
+      - openhab-userdata:/openhab/userdata
+      - openhab-addons:/openhab/addons
+    depends_on:
+      mqtt-broker:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [iiot-net]
+
+volumes:
+  mosquitto-data:
+  openhab-userdata:
+  openhab-addons:
+
+networks:
+  iiot-net:
+    driver: bridge

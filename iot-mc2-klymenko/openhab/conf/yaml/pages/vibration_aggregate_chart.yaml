@@ -1,0 +1,42 @@
+version: 1
+
+pages:
+  page_mc2_aggregate_chart:
+    component: oh-chart-page
+    config:
+      label: "МК2 - Агрегати за годину"
+      sidebar: true
+      order: 30
+      icon: "f7:chart_line"
+      period: h
+    slots:
+      grid:
+        - component: oh-chart-grid
+          config: {}
+      xAxis:
+        - component: oh-time-axis
+          config: {}
+      yAxis:
+        - component: oh-value-axis
+          config:
+            name: "Вібрація, мм/с"
+            scale: true
+      series:
+        - component: oh-time-series
+          config:
+            item: Machine_Vibration_Min1h
+            name: "Мінімум за ковзну годину"
+            service: rrd4j
+            type: line
+        - component: oh-time-series
+          config:
+            item: Machine_Vibration_Avg1h
+            name: "Середнє за ковзну годину"
+            service: rrd4j
+            type: line
+        - component: oh-time-series
+          config:
+            item: Machine_Vibration_Max1h
+            name: "Максимум за ковзну годину"
+            service: rrd4j
+            type: line

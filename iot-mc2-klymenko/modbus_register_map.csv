@@ -1,0 +1,8 @@
+register,function,scale,unit,description
+0,Holding Register,vibration x10,mm/s,Machine vibration velocity
+1,Holding Register,bearing temperature x10,C,Bearing temperature
+2,Holding Register,motor current x100,A,Motor current
+3-4,Holding Registers,unsigned 32-bit integer,pcs,Produced parts counter high word first
+5,Holding Register,enum 0=IDLE 1=RUN 2=FAULT,code,Machine operating state
+6,Holding Register,enum 0=GREEN 1=YELLOW 2=RED,code,Signal tower state
+7,Holding Register,0=false 1=true,bool,Emergency stop indicator

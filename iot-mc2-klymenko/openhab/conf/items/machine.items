@@ -1,0 +1,47 @@
+Group gMachine "Верстат"
+Group gVibration "Вібрація" (gMachine)
+Group gTemperature "Температура" (gMachine)
+
+Number Machine_Vibration_Raw "Вхід вібрації [%.2f мм/с]" (gVibration) { channel="mqtt:topic:machine01:vibrationRaw" }
+Number Machine_BearingTemperature_Raw "Вхід температури [%.2f °C]" (gTemperature) { channel="mqtt:topic:machine01:bearingTemperatureRaw" }
+Number Machine_Vibration "Вібрація [%.2f мм/с]" (gVibration) ["Measurement"] { channel="mqtt:topic:machine01:vibration" }
+Number Machine_BearingTemperature "Температура підшипника [%.2f °C]" (gTemperature) ["Measurement"] { channel="mqtt:topic:machine01:bearingTemperature" }
+Number Machine_MotorCurrent "Струм двигуна [%.2f A]" (gMachine) { channel="mqtt:topic:machine01:motorCurrent" }
+Number Machine_PartsCount "Вироблено деталей [%d]" (gMachine) { channel="mqtt:topic:machine01:partsCount" }
+String Machine_State "Стан верстата [%s]" (gMachine) { channel="mqtt:topic:machine01:machineState" }
+String Machine_SignalTower "Світлова сигналізація [%s]" (gMachine) { channel="mqtt:topic:machine01:signalTower" }
+Switch Machine_EmergencyStop "Аварійна зупинка [%s]" (gMachine) { channel="mqtt:topic:machine01:emergencyStop" }
+
+Number Machine_Vibration_RollingMean "Ковзне середнє вібрації [%.2f мм/с]" (gVibration) { channel="mqtt:topic:machine01:rollingMean" }
+Number Machine_Vibration_RollingStddev "Ковзне стандартне відхилення [%.3f мм/с]" (gVibration) { channel="mqtt:topic:machine01:rollingStddev" }
+Number Machine_Vibration_ZScore "Z-score вібрації [%.2f]" (gVibration) { channel="mqtt:topic:machine01:zScore" }
+Number Machine_Vibration_TrendSlope "Тренд вібрації [%.2f мм/с за хв]" (gVibration) { channel="mqtt:topic:machine01:trendSlope" }
+Number Machine_TimeToThreshold_Min "Час до порогу [%.2f хв]" (gVibration) { channel="mqtt:topic:machine01:timeToThreshold" }
+String Machine_Vibration_TrendStatus "Тренд [%s]" (gVibration) { channel="mqtt:topic:machine01:trendStatus" }
+Switch Machine_AnomalyAlert "Статистична аномалія [%s]" (gMachine) { channel="mqtt:topic:machine01:anomalyActive" }
+String Machine_AnomalyMessage "Опис аномалії [%s]" (gMachine) { channel="mqtt:topic:machine01:anomalyMessage" }
+Number Machine_InvalidSamples "Відхилені вибірки [%d]" (gMachine) { channel="mqtt:topic:machine01:invalidSamples" }
+String Machine_LastRejectedSample "Причина останнього відхилення [%s]" (gMachine) { channel="mqtt:topic:machine01:lastReject" }
+
+Number Machine_Vibration_Min1h "Мінімум вібрації за годину [%.2f мм/с]" (gVibration)
+Number Machine_Vibration_Avg1h "Середня вібрація за годину [%.2f мм/с]" (gVibration)
+Number Machine_Vibration_Max1h "Максимум вібрації за годину [%.2f мм/с]" (gVibration)
+Number Machine_Temperature_Min1h "Мінімум температури за годину [%.2f °C]" (gTemperature)
+Number Machine_Temperature_Avg1h "Середня температура за годину [%.2f °C]" (gTemperature)
+Number Machine_Temperature_Max1h "Максимум температури за годину [%.2f °C]" (gTemperature)
+
+String Machine_GatewayStatus "MQTT Gateway [%s]" (gMachine) { channel="mqtt:topic:machine01:gatewayStatus" }
+String Machine_SimulatorStatus "Симулятор верстата [%s]" (gMachine) { channel="mqtt:topic:machine01:simulatorStatus" }
+String Machine_AnalyticsStatus "Обробник аналітики [%s]" (gMachine) { channel="mqtt:topic:machine01:analyticsStatus" }
+String Machine_SimulatorCommand "Команда симулятору" { channel="mqtt:topic:machine01:simulatorCommand" }
+String Machine_AcknowledgeCommand "Підтвердження тривоги" { channel="mqtt:topic:machine01:acknowledgeCommand" }
+
+Switch Machine_Ready "Готовність верстата [%s]" (gMachine) ["Switch"] { channel="mqtt:topic:machine01:machineReady" }
+String Machine_ActuatorStatus "Актуатор готовності [%s]" (gMachine) { channel="mqtt:topic:machine01:actuatorStatus" }
+
+Location Forklift_Position "Позиція навантажувача" ["Location"] { channel="mqtt:topic:forklift:position" }
+String Forklift_Status "GPS-трекер навантажувача [%s]" { channel="mqtt:topic:forklift:status" }
+String Forklift_DemoCommand "Команда GPS-симулятору" { channel="mqtt:topic:forklift:demoCommand" }
+Switch Geofence_InZone "Навантажувач у геозоні [%s]"
+String Geofence_LastEvent "Остання подія геозони [%s]"
+String Machine_ReadyReason "Причина стану готовності [%s]"

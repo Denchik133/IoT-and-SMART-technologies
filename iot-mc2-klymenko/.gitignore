@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+openhab/userdata/
+openhab/addons/
+openhab/conf/uuid
+openhab/conf/openhabcloud/
+openhab/conf/things/*.local.things
+mosquitto/data/
+mosquitto/log/
+docs/screenshots/*.tmp.png

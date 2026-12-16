@@ -1,0 +1,29 @@
+version: 1
+
+pages:
+  page_mc2_forklift_map:
+    component: oh-map-page
+    config:
+      label: "МК2 - Навантажувач і геозона"
+      sidebar: true
+      order: 15
+      icon: "f7:map"
+      initialCenter: "50.4501,30.5234"
+      initialZoom: 17
+      tileLayerProvider: OpenStreetMap.Mapnik
+    slots:
+      default:
+        - component: oh-map-marker
+          config:
+            label: "Навантажувач"
+            item: Forklift_Position
+          slots:
+            default: []
+        - component: oh-map-circle-marker
+          config:
+            label: "Геозона виробничої дільниці, 80 м"
+            location: "50.4501,30.5234"
+            radius: 80
+            color: "blue"
+          slots:
+            default: []
